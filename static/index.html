@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#07111f" />
+    <title>Ultron — Personal AI</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="/" aria-label="Ultron home">
+          <span class="brand-mark" aria-hidden="true">U</span>
+          <span>ULTRON</span>
+        </a>
+        <button class="new-chat" id="newChat" type="button">
+          <span aria-hidden="true">＋</span> New conversation
+        </button>
+        <div class="sidebar-section">
+          <p class="sidebar-label">Personal</p>
+          <button class="profile-button" id="openProfile" type="button">
+            <span class="avatar" id="avatar">U</span>
+            <span class="profile-copy">
+              <strong id="sidebarName">Personal AI</strong>
+              <small id="sidebarStatus">Configure profile</small>
+            </span>
+          </button>
+        </div>
+      </aside>
+
+      <main class="chat-panel">
+        <header class="topbar">
+          <button class="icon-button menu-button" id="menuButton" type="button" aria-label="Open menu">☰</button>
+          <div class="presence">
+            <span class="pulse" aria-hidden="true"></span>
+            <span id="statusText">Ultron is online</span>
+          </div>
+          <button class="icon-button" id="topProfile" type="button" aria-label="Open profile">⚙</button>
+        </header>
+
+        <section class="conversation" id="conversation" aria-live="polite">
+          <div class="welcome" id="welcome">
+            <div class="orb" aria-hidden="true">
+              <div class="orb-core"></div>
+            </div>
+            <p class="eyebrow">PERSONAL ASSISTANT</p>
+            <h1 id="welcomeTitle">How can I help?</h1>
+            <p class="welcome-copy">Plan, create, learn, or just think something through.</p>
+            <div class="suggestions">
+              <button type="button" data-prompt="Help me plan a focused day.">Plan my day</button>
+              <button type="button" data-prompt="Brainstorm five useful ideas for a personal project.">Brainstorm ideas</button>
+              <button type="button" data-prompt="Explain a topic I choose, starting with the basics.">Teach me something</button>
+            </div>
+          </div>
+        </section>
+
+        <footer class="composer-wrap">
+          <form class="composer" id="chatForm">
+            <button class="composer-action" id="voiceButton" type="button" aria-label="Start voice input">🎙</button>
+            <textarea id="message" rows="1" maxlength="4000" placeholder="Message Ultron…" aria-label="Message"></textarea>
+            <button class="send-button" id="sendButton" type="submit" aria-label="Send message">↑</button>
+          </form>
+          <p class="disclaimer">Ultron can make mistakes. Review important information.</p>
+        </footer>
+      </main>
+    </div>
+
+    <div class="overlay" id="overlay"></div>
+    <dialog id="profileDialog">
+      <form method="dialog" class="profile-form" id="profileForm">
+        <div class="dialog-heading">
+          <div>
+            <p class="eyebrow">PERSONALIZE</p>
+            <h2>Your profile</h2>
+          </div>
+          <button class="icon-button" value="cancel" aria-label="Close">×</button>
+        </div>
+        <label>
+          Name
+          <input id="profileName" type="text" maxlength="80" placeholder="What should Ultron call you?" />
+        </label>
+        <label>
+          About you
+          <textarea id="profileContext" maxlength="1200" rows="5" placeholder="Goals, interests, work, preferences…"></textarea>
+        </label>
+        <div class="dialog-actions">
+          <button class="secondary-button" value="cancel">Cancel</button>
+          <button class="primary-button" id="saveProfile" value="default">Save profile</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

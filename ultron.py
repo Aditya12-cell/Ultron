@@ -1,4 +1,4 @@
-"""Ultron: a small AI assistant that takes prompts and can speak its replies."""
+"""Ultron: a personal AI assistant with CLI and web interfaces."""
 import os
 import subprocess
 import sys
@@ -15,7 +15,7 @@ SYSTEM_PROMPT = (
     "You are calm, sharp and confident. Keep answers short and clear, "
     "because they may be read aloud. Say so when you are not sure."
 )
-MODEL = os.getenv("ULTRON_MODEL", "claude-haiku-5-5")
+MODEL = os.getenv("ULTRON_MODEL", "claude-3-5-haiku-latest")
 
 
 def think(client, history):
